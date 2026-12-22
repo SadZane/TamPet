@@ -4,20 +4,44 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | TamPet</title>
+
     <!-- 1. Подключаем SDK Пикабу -->
     <script async src="https://games.pikabu.ru/sdk/sdk.js"></script>
+
+    <!-- 2. Стили для адаптивного холста -->
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #231F20;
+      }
+
+      #unity-canvas {
+        width: 100vw;
+        height: 100vh;
+        object-fit: contain;
+        background: #231F20;
+        display: block;
+      }
+    </style>
   </head>
-  <body style="text-align: center; padding: 0; border: 0; margin: 0;">
-    <canvas id="unity-canvas" width=960 height=600 tabindex="-1" style="width: 960px; height: 600px; background: #231F20"></canvas>
+
+  <body>
+    <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+
     <script src="Build/TamPet_Build_Web.loader.js"></script>
+
     <script>
-      // 2. Функция инициализации SDK
+      // 3. Функция инициализации SDK
       async function initSDK() {
         const sdk = await PkbSDK.init();
         return sdk;
       }
 
-      // 3. Мобильная адаптация (без изменений)
+      // 4. Мобильная адаптация
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         var meta = document.createElement('meta');
         meta.name = 'viewport';
@@ -32,7 +56,7 @@
         document.body.style.textAlign = "left";
       }
 
-      // 4. Запуск: сначала SDK, потом Unity
+      // 5. Запуск: сначала SDK, потом Unity
       (async function start() {
         const sdk = await initSDK();
 
@@ -46,7 +70,7 @@
           productName: "TamPet",
           productVersion: "1.0",
         }).then((unityInstance) => {
-          // 5. Unity загружен — сообщаем платформе
+          // 6. Unity загружен — сообщаем платформе
           sdk.gameStarted();
         });
       })();
