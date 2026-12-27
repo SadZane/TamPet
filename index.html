@@ -8,7 +8,7 @@
     <!-- Подключаем SDK Пикабу -->
     <script async src="https://games.pikabu.ru/sdk/sdk.js"></script>
 
-    <!-- Адаптивный холст: сохраняет пропорции, максимально заполняет окно -->
+    <!-- Адаптивный холст -->
     <style>
       html, body {
         margin: 0;
@@ -37,7 +37,6 @@
 
     <script>
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
         var meta = document.createElement('meta');
         meta.name = 'viewport';
         meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
@@ -51,7 +50,6 @@
         document.body.style.textAlign = "left";
       }
 
-      // Безопасный запуск: сначала SDK (если есть), потом Unity
       (async function start() {
         let sdk = null;
 
@@ -74,8 +72,6 @@
           companyName: "DefaultCompany",
           productName: "TamPet",
           productVersion: "1.0",
-          // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
-          // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
         }).then((unityInstance) => {
           if (sdk && typeof sdk.gameStarted === "function") {
             sdk.gameStarted();
